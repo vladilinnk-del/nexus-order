@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Order App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); padding: 20px; }
+        .card { background: var(--tg-theme-secondary-bg-color); border-radius: 12px; padding: 15px; margin-bottom: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+        button { width: 100%; padding: 12px; background: #2481cc; color: white; border: none; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🛍 Расчет заказа</h2>
+        <label>Сумма в валюте:</label>
+        <input type="number" id="amount" placeholder="Например: 500">
+        <label>Валюта (CNY, USD, EUR):</label>
+        <input type="text" id="curr" value="CNY">
+        <button id="calc">Рассчитать стоимость</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        document.getElementById('calc').addEventListener('click', () => {
+            let amount = document.getElementById('amount').value;
+            let curr = document.getElementById('curr').value;
+            
+            // Отправляем данные обратно в бот
+            let data = {
+                amount: amount,
+                curr: curr
+            };
+            tg.sendData(JSON.stringify(data)); 
+            tg.close(); // Закрываем приложение после отправки
+        });
+    </script>
+</body>
+</html>
+
